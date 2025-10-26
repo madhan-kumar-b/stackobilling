@@ -1,0 +1,951 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    touch-action: manipulation;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.header-logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: white;
+    padding: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    object-fit: contain;
+}
+
+.header-text h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    margin-bottom: 10px;
+}
+
+.header-text p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Fallback for missing logo */
+.header-logo:not([src]), .header-logo[src=""], .header-logo[src="logo.png"] {
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #667eea;
+    font-size: 18px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    padding: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.form-section {
+    background: linear-gradient(135deg, #2D1B69 0%, #0F0F23 50%, #000000 100%);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    margin-bottom: 30px;
+    border: 2px solid #667eea;
+}
+
+.form-section h2 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    border-bottom: 3px solid #9f7aea;
+    padding-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.form-section h3 {
+    color: #e2e8f0;
+    margin: 20px 0 15px 0;
+    font-size: 1.3rem;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #cbd5e0;
+}
+
+.form-group input {
+    padding: 12px;
+    border: 2px solid #4a5568;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background: rgba(255, 255, 255, 0.95);
+    color: #2d3748;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #9f7aea;
+    box-shadow: 0 0 0 3px rgba(159, 122, 234, 0.3);
+    background: rgba(255, 255, 255, 1);
+}
+
+.items-section {
+    margin: 25px 0;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    border: 1px solid #553c9a;
+}
+
+.item-row {
+    display: grid;
+    grid-template-columns: 3fr 2fr 1fr auto;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    border: 1px solid #9f7aea;
+}
+
+.item-row input {
+    padding: 10px;
+    border: 2px solid #553c9a;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.9);
+    color: #2d3748;
+}
+
+.item-row input:focus {
+    border-color: #9f7aea;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(159, 122, 234, 0.2);
+    background: rgba(255, 255, 255, 1);
+}
+
+.item-total {
+    font-weight: bold;
+    color: #2d3748;
+    text-align: center;
+}
+
+.remove-item {
+    background: linear-gradient(135deg, #1a202c 0%, #000000 100%);
+    color: #e53e3e;
+    border: 2px solid #e53e3e;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.remove-item:hover {
+    background: #e53e3e;
+    color: white;
+    transform: scale(1.1);
+}
+
+#addItem {
+    background: linear-gradient(135deg, #9f7aea 0%, #553c9a 100%);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#addItem:hover {
+    background: linear-gradient(135deg, #b794f6 0%, #6b46c1 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.total-section {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    border: 2px solid #9f7aea;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #e2e8f0;
+}
+
+.final-total {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ffffff;
+    border-top: 2px solid #9f7aea;
+    padding-top: 10px;
+    margin-top: 15px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.form-actions button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+button[type="submit"] {
+    background: linear-gradient(135deg, #9f7aea 0%, #553c9a 100%);
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, #b794f6 0%, #6b46c1 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+#downloadPDF {
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+    color: white;
+    border: 2px solid #9f7aea;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+#downloadPDF:hover:not(:disabled) {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+    border-color: #b794f6;
+}
+
+#downloadPDF:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#downloadExcel {
+    background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+    color: white;
+    border: 2px solid #68d391;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+#downloadExcel:hover:not(:disabled) {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+    border-color: #9ae6b4;
+}
+
+#downloadExcel:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+    border-color: #cbd5e0;
+}
+
+/* Bill Preview Styles - Modern Dark Theme */
+.bill-preview {
+    background: linear-gradient(135deg, #1a202c 0%, #2d3748 50%, #4a5568 100%);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    margin-top: 30px;
+    border: 2px solid #e2e8f0;
+    position: relative;
+    overflow: hidden;
+}
+
+.bill-preview::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% { opacity: 0.8; }
+    50% { opacity: 1; }
+    100% { opacity: 0.8; }
+}
+
+.bill-preview::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+.bill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #f093fb;
+    padding-bottom: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.company-logo-text {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.bill-logo {
+    width: 90px;
+    height: 90px;
+    border-radius: 12px;
+    object-fit: contain;
+    border: 3px solid #667eea;
+    padding: 8px;
+    background: white;
+}
+
+.company-text h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.company-text p {
+    color: #e2e8f0;
+    margin-bottom: 3px;
+    font-weight: 500;
+}
+
+/* Fallback for missing logo in bill */
+.bill-logo:not([src]), .bill-logo[src=""], .bill-logo[src="logo.png"] {
+    background: #f7fafc;
+    border: 3px solid #667eea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #667eea;
+    font-size: 14px;
+    width: 90px;
+    height: 90px;
+    border-radius: 12px;
+    padding: 8px;
+}
+
+/* WhatsApp Contact Styling */
+.whatsapp-contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 5px 0;
+}
+
+.whatsapp-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.whatsapp-contact span {
+    color: #68d391;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.whatsapp-link {
+    text-decoration: none;
+    color: #68d391;
+    transition: all 0.3s;
+}
+
+.whatsapp-link:hover {
+    color: #9ae6b4;
+    text-decoration: underline;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.whatsapp-contact:hover .whatsapp-icon {
+    transform: scale(1.1);
+    transition: transform 0.3s;
+}
+
+/* Mobile Utility Classes */
+.mobile-hidden {
+    display: none;
+}
+
+@media (min-width: 769px) {
+    .mobile-hidden {
+        display: block;
+    }
+    
+    .desktop-hidden {
+        display: none;
+    }
+}
+
+/* Scroll Optimization for Mobile */
+.container {
+    overflow-x: hidden;
+}
+
+/* Better Focus States for Mobile */
+input:focus,
+button:focus {
+    outline: 2px solid #9f7aea;
+    outline-offset: 2px;
+}
+
+/* Prevent horizontal scroll on mobile */
+* {
+    max-width: 100%;
+}
+
+/* Smooth scrolling for mobile navigation */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Mobile-friendly table scrolling */
+.bill-items {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Utility Section */
+.utility-section {
+    margin-top: 30px;
+    padding: 20px;
+}
+
+.utility-button {
+    background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.utility-button:hover {
+    background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.bill-info {
+    text-align: right;
+}
+
+.bill-info h2 {
+    font-size: 2rem;
+    background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.bill-info p {
+    color: #cbd5e0;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.bill-customer {
+    margin: 30px 0;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    border: 1px solid rgba(240, 147, 251, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.bill-customer h3 {
+    color: #f093fb;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+#previewCustomer {
+    color: #e2e8f0;
+    line-height: 1.8;
+}
+
+#previewCustomer p {
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+#previewCustomer p strong {
+    color: #f093fb;
+}
+
+.bill-items {
+    margin: 30px 0;
+}
+
+#previewItemsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+#previewItemsTable th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 18px 15px;
+    text-align: left;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+#previewItemsTable td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(240, 147, 251, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+#previewItemsTable tbody tr:hover {
+    background: rgba(240, 147, 251, 0.1);
+    transform: scale(1.01);
+    transition: all 0.2s ease;
+}
+
+.bill-totals {
+    margin-top: 35px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    border: 1px solid rgba(240, 147, 251, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.totals-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+.total-final {
+    font-size: 1.6rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    border-top: 2px solid #f093fb;
+    padding-top: 18px;
+    margin-top: 18px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.bill-footer {
+    margin-top: 45px;
+    text-align: center;
+    color: #cbd5e0;
+    border-top: 2px solid rgba(240, 147, 251, 0.3);
+    padding-top: 25px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.bill-footer p {
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+/* Mobile-First Responsive Design */
+
+/* Small Mobile Devices (320px - 480px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .header-text p {
+        font-size: 1rem;
+    }
+    
+    .form-section {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .form-section h2 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+    
+    .form-section h3 {
+        font-size: 1.1rem;
+        margin: 15px 0 10px 0;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .form-group input {
+        padding: 14px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    .items-section {
+        padding: 15px;
+    }
+    
+    .item-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px;
+        text-align: left;
+    }
+    
+    .item-row input {
+        padding: 12px;
+        font-size: 16px;
+        width: 100%;
+    }
+    
+    .item-total {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #9f7aea;
+        text-align: center;
+        padding: 8px;
+        background: rgba(159, 122, 234, 0.1);
+        border-radius: 6px;
+    }
+    
+    .remove-item {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        margin: 0 auto;
+    }
+    
+    #addItem {
+        width: 100%;
+        padding: 15px;
+        font-size: 1.1rem;
+        margin-top: 15px;
+    }
+    
+    .total-section {
+        padding: 15px;
+        margin: 15px 0;
+    }
+    
+    .total-row {
+        font-size: 1.2rem;
+        padding: 10px 0;
+    }
+    
+    .final-total {
+        font-size: 1.4rem;
+        padding-top: 15px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .form-actions button {
+        width: 100%;
+        padding: 16px;
+        font-size: 1.1rem;
+        min-height: 48px; /* Better touch target */
+    }
+    
+    /* Mobile Bill Preview */
+    .bill-preview {
+        padding: 15px;
+    }
+    
+    .bill-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .company-logo-text {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .company-text h1 {
+        font-size: 2rem;
+    }
+    
+    .bill-info {
+        text-align: center;
+        margin-top: 0;
+    }
+    
+    .bill-info h2 {
+        font-size: 1.5rem;
+    }
+    
+    /* Mobile Table Optimization */
+    #previewItemsTable {
+        font-size: 0.9rem;
+    }
+    
+    #previewItemsTable th,
+    #previewItemsTable td {
+        padding: 8px 4px;
+    }
+    
+    .bill-totals {
+        margin-top: 20px;
+    }
+    
+    .totals-row {
+        font-size: 1.1rem;
+        padding: 8px 0;
+    }
+    
+    .total-final {
+        font-size: 1.3rem;
+        padding-top: 12px;
+    }
+    
+    /* Logo Sizes for Mobile */
+    .header-logo {
+        width: 80px;
+        height: 80px;
+        padding: 10px;
+    }
+    
+    .bill-logo {
+        width: 60px;
+        height: 60px;
+        padding: 5px;
+    }
+    
+    .whatsapp-icon {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .logo-section {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* Tablet Devices (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+    
+    .item-row {
+        grid-template-columns: 2fr 1fr auto auto;
+        gap: 12px;
+        align-items: center;
+    }
+    
+    .form-actions {
+        flex-direction: row;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .form-actions button {
+        flex: 1;
+        max-width: 200px;
+    }
+    
+    .bill-header {
+        flex-direction: row;
+    }
+    
+    .company-logo-text {
+        flex-direction: row;
+        gap: 15px;
+    }
+    
+    .bill-info {
+        text-align: right;
+    }
+    
+    /* Medium Logo Sizes for Tablet */
+    .header-logo {
+        width: 100px;
+        height: 100px;
+        padding: 12px;
+    }
+    
+    .bill-logo {
+        width: 70px;
+        height: 70px;
+        padding: 6px;
+    }
+}
+
+/* Large Tablet/Small Desktop (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        padding: 25px;
+    }
+    
+    .form-section {
+        padding: 25px;
+    }
+    
+    .item-row {
+        grid-template-columns: 3fr 2fr 1fr auto;
+    }
+}
+
+/* Touch-Friendly Enhancements */
+@media (pointer: coarse) {
+    /* Increase touch targets for touch devices */
+    .form-group input,
+    .item-row input {
+        min-height: 48px;
+        font-size: 16px;
+    }
+    
+    button {
+        min-height: 48px;
+        min-width: 48px;
+    }
+    
+    .remove-item {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    .whatsapp-link {
+        padding: 8px;
+        margin: -8px;
+    }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .header-logo,
+    .bill-logo {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}

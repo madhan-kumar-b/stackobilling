@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>STACKO - Bill Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <img src="WhatsApp Image 2025-10-25 at 10.47.22 PM.jpeg" alt="STACKO Logo" class="header-logo" id="headerLogo">
+                <div class="header-text">
+                    <h1>STACKO</h1>
+                    <p>Professional Billing System</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="form-section">
+            <h2>Create New Bill</h2>
+            <form id="billForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="billNumber">Bill Number:</label>
+                        <input type="text" id="billNumber" name="billNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="billDate">Date:</label>
+                        <input type="date" id="billDate" name="billDate" required>
+                    </div>
+                </div>
+
+                <div class="customer-section">
+                    <h3>Customer Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerName">Customer Name:</label>
+                            <input type="text" id="customerName" name="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerEmail">Email:</label>
+                            <input type="email" id="customerEmail" name="customerEmail">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerPhone">Phone:</label>
+                            <input type="tel" id="customerPhone" name="customerPhone">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerAddress">Address:</label>
+                            <input type="text" id="customerAddress" name="customerAddress">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="items-section">
+                    <h3>Courses</h3>
+                    <div id="itemsList">
+                        <div class="item-row">
+                            <input type="text" placeholder="Course Name" class="item-description" required>
+                            <input type="number" placeholder="Course Amount" class="item-quantity" step="0.01" min="0" required>
+                            <span class="item-total">$0.00</span>
+                            <button type="button" class="remove-item" onclick="removeItem(this)">×</button>
+                        </div>
+                    </div>
+                    <button type="button" id="addItem" onclick="addItem()">+ Add Course</button>
+                </div>
+
+                <div class="total-section">
+                    <div class="total-row final-total">
+                        <span>Total:</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">Generate Bill</button>
+                    <button type="button" id="downloadPDF" onclick="downloadBill()" disabled>Download PDF</button>
+                    <button type="button" id="downloadExcel" onclick="downloadExcel()" disabled>Download Excel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="bill-preview" id="billPreview" style="display: none;">
+            <div class="bill-header">
+                <div class="company-info">
+                    <div class="company-logo-text">
+                        <img src="WhatsApp Image 2025-10-25 at 10.47.22 PM.jpeg" alt="STACKO Logo" class="bill-logo" id="billLogo">
+                        <div class="company-text">
+                            <h1>STACKO</h1>
+                            <p>Institutions and Web development</p>
+                            <p>stackoindustries@gmail.com | 9751987380</p>
+                            <div class="whatsapp-contact">
+                                <a href="https://wa.me/12345678900" target="_blank" class="whatsapp-link">
+                                    <span>WhatsApp: 9751987380</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bill-info">
+                    <h2>INVOICE</h2>
+                    <p><strong>Bill #:</strong> <span id="previewBillNumber"></span></p>
+                    <p><strong>Date:</strong> <span id="previewDate"></span></p>
+                </div>
+            </div>
+
+            <div class="bill-customer">
+                <h3>Bill To:</h3>
+                <div id="previewCustomer"></div>
+            </div>
+
+            <div class="bill-items">
+                <table id="previewItemsTable">
+                    <thead>
+                        <tr>
+                            <th>Course Name</th>
+                            <th>Amount</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="previewItemsBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bill-totals">
+                <div class="totals-row total-final">
+                    <span><strong>Total:</strong></span>
+                    <span id="previewTotal"></span>
+                </div>
+            </div>
+
+            <div class="bill-footer">
+                <p>Thank you for your business!</p>
+                <p>Payment terms: Net 30 days</p>
+            </div>
+        </div>
+        
+        <!-- Utility Section -->
+        <div class="utility-section" style="text-align: center; margin-top: 20px;">
+            <button type="button" onclick="exportAllBillsToExcel()" class="utility-button">
+                📊 Export All Bills to Excel
+            </button>
+            <p style="color: white; font-size: 0.9rem; margin-top: 10px; opacity: 0.8;">
+                Bills are automatically saved to your device storage
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
